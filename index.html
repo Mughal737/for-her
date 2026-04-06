@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Special One</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fff0f3;
+            --mid-pink: #ffafbd;
+            --deep-pink: #ff4d6d;
+            --accent: #ff85a1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, var(--soft-pink) 0%, #ffc3a0 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: #5d4037;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Instructions Overlay (only shows until images are picked) */
+        #setup-guide {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 0.8rem;
+            display: flex;
+            gap: 10px;
+            border: 2px solid var(--mid-pink);
+        }
+
+        /* Petals Animation */
+        .petal {
+            position: fixed;
+            background: var(--mid-pink);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+            animation: drift 10s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(-10vh) rotate(0deg); left: var(--x); }
+            100% { transform: translateY(110vh) rotate(360deg); left: calc(var(--x) + 100px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 40px 20px;
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .sub-text {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 50px;
+        }
+
+        /* Polaroid Frames */
+        .scrapbook {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-radius: 2px;
+            width: 280px;
+            transition: 0.5s;
+            position: relative;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #eee;
+            background: #fff0f3 url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmFmYmQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCI+PC9jaXJjbGU+PHBhdGggZD0iTTEyIDh2OG0tNC00aDgiPjwvcGF0aD48L3N2Zz4=') no-repeat center;
+        }
+
+        .polaroid p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            margin-top: 15px;
+            color: var(--accent);
+        }
+
+        .p1 { transform: rotate(-5deg); animation: fadeIn 1s ease-out; }
+        .p2 { transform: rotate(5deg); animation: fadeIn 1.5s ease-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px) rotate(0deg); } }
+
+        /* Confession Text */
+        .confession {
+            margin-top: 80px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 40px 25px;
+            border-radius: 40px;
+            backdrop-filter: blur(8px);
+            border: 2px solid white;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.1);
+        }
+
+        .highlight {
+            color: var(--deep-pink);
+            font-weight: 500;
+        }
+
+        .heart-btn {
+            background: var(--deep-pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 30px 0;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: 0.3s;
+        }
+
+        .heart-btn:hover { transform: scale(1.1); }
+
+        .secret-content { display: none; animation: slideUp 1s ease forwards; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } }
+
+        footer { margin-top: 50px; font-size: 1.5rem; color: var(--deep-pink); padding-bottom: 100px;}
+    </style>
+</head>
+<body>
+
+    <!-- This tool helps you load the images correctly -->
+    <div id="setup-guide">
+        <span>Click to add photos:</span>
+        <input type="file" id="childPic" accept="image/*" style="display:none">
+        <button onclick="document.getElementById('childPic').click()" style="cursor:pointer; border:none; background:#ffafbd; color:white; padding:2px 10px; border-radius:5px;">Add Childhood Photo</button>
+        
+        <input type="file" id="presentPic" accept="image/*" style="display:none">
+        <button onclick="document.getElementById('presentPic').click()" style="cursor:pointer; border:none; background:#ffafbd; color:white; padding:2px 10px; border-radius:5px;">Add Sunset Photo</button>
+    </div>
+
+    <div id="petals-container"></div>
+
+    <div class="container">
+        <header>
+            <h1>For You</h1>
+            <p class="sub-text">You've always been special</p>
+        </header>
+
+        <div class="scrapbook">
+            <div class="polaroid p1">
+                <img id="viewChild" src="" alt="">
+                <p>Where it all started...</p>
+            </div>
+
+            <div class="polaroid p2">
+                <img id="viewPresent" src="" alt="">
+                <p>...the person I adore now.</p>
+            </div>
+        </div>
+
+        <button class="heart-btn" onclick="reveal()">Click to open my heart</button>
+
+        <div class="confession secret-content" id="secret">
+            <p>I don’t know exactly when it started, but somewhere along the way, <span class="highlight">you became someone I think about more than I should.</span></p>
+            <br>
+            <p>It’s the way you smile, the way we can talk about nothing and it still feels like everything. Even on the most ordinary days, just the thought of you makes things feel a little better.</p>
+            <br>
+            <p>Sometimes I lie awake at night replaying little moments—your laugh, your quirks, the way you don’t even try and still manage to <span class="highlight">make everything brighter.</span></p>
+            <br>
+            <p>I don’t need anything complicated. Just having you around feels like enough.</p>
+            <br>
+            <p>And yeah… <strong>I really like you.</strong> Maybe more than I planned to—but honestly, I wouldn’t change that.</p>
+            <footer>💖✨</footer>
+        </div>
+    </div>
+
+    <script>
+        // Create falling petals
+        const container = document.getElementById('petals-container');
+        for (let i = 0; i < 20; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.setProperty('--x', Math.random() * 100 + 'vw');
+            petal.style.width = (Math.random() * 15 + 10) + 'px';
+            petal.style.height = (Math.random() * 15 + 10) + 'px';
+            petal.style.animationDelay = Math.random() * 8 + 's';
+            container.appendChild(petal);
+        }
+
+        // Image loading logic
+        function setupImage(inputId, imgId) {
+            document.getElementById(inputId).addEventListener('change', function(e) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById(imgId).src = event.target.result;
+                    document.getElementById(imgId).style.background = "white";
+                }
+                reader.readAsDataURL(e.target.files[0]);
+            });
+        }
+
+        setupImage('childPic', 'viewChild');
+        setupImage('presentPic', 'viewPresent');
+
+        function reveal() {
+            document.getElementById('secret').style.display = 'block';
+            document.querySelector('.heart-btn').style.display = 'none';
+            document.getElementById('setup-guide').style.display = 'none';
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    </script>
+</body>
+</html>
